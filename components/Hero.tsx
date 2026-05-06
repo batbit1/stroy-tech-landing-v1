@@ -154,7 +154,7 @@ export default function Hero() {
                 {/* CTA buttons */}
                 <div className="mt-9 flex flex-col sm:flex-row gap-4">
                   <motion.a
-                    href="#contacts"
+                    href="#contact"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: LINE_EASE, delay: 0.7 }}

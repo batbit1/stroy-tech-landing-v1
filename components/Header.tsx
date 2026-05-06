@@ -77,7 +77,7 @@ export default function Header() {
 
           {/* Кнопка CTA */}
           <a
-            href="#contacts"
+            href="#contact"
             onClick={close}
             className="
               inline-flex items-center justify-center shrink-0

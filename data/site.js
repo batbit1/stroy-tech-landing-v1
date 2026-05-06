@@ -10,7 +10,7 @@ const site = {
     { label: "Гарантии",         href: "#guarantees" },
     { label: "Портфолио",        href: "#projects"   },
     { label: "Как мы работаем",  href: "#process"    },
-    { label: "Контакты",         href: "#contacts"   },
+    { label: "Контакты",         href: "#contact"   },
   ],
 
   hero: {

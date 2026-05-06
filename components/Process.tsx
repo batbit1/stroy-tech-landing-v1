@@ -109,7 +109,7 @@ export default function Process() {
             и подготовим предварительный расчет стоимости строительства.
           </p>
           <a
-            href="#contacts"
+            href="#contact"
             className="
               flex-shrink-0 inline-flex items-center gap-3
               text-[13px] font-bold text-white whitespace-nowrap

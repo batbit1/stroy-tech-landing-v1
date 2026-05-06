@@ -134,7 +134,7 @@ export default function Guarantees() {
             </p>
 
             <a
-              href="#contacts"
+              href="#contact"
               className="
                 inline-flex items-center gap-3
                 rounded-sm bg-[#E60000] px-7 py-4

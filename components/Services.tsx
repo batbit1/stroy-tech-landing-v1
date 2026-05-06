@@ -35,7 +35,7 @@ function GridMesh({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute inset-0 z-[2] opacity-[0.08] ${className}`}
+      className={`pointer-events-none absolute inset-0 z-[2] overflow-hidden rounded-[inherit] opacity-[0.08] ${className}`}
       style={{
         backgroundImage:
           "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
@@ -152,7 +152,7 @@ function FeaturedCardInner({
             </button>
           ) : (
             <a
-              href="#contacts"
+              href="#contact"
               className="pointer-events-auto group/link inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#51b807]"
             >
               Подробнее
@@ -191,7 +191,7 @@ function CompactServiceCard({
   const num = String(originalIndex + 1).padStart(2, "0");
 
   const tiltSurfaceClass = [
-    "relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-[28px] border bg-[#13151a]",
+    "relative isolate flex h-full min-h-[280px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#13151a]",
     "transition-all duration-300 ease-out",
     "max-lg:overflow-x-hidden",
     isExpandLayout &&
@@ -205,7 +205,7 @@ function CompactServiceCard({
     .join(" ");
 
   const imageLayerClass = [
-    "pointer-events-none absolute inset-0 z-0 bg-cover bg-left-top brightness-110 contrast-110 saturate-110",
+    "pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit] bg-cover bg-left-top brightness-110 contrast-110 saturate-110",
     "opacity-[0.42] transition-all duration-300 ease-out group-hover:scale-105 group-hover:opacity-[0.58]",
     isExpandLayout && isExpanded ? "max-lg:opacity-[0.58] max-lg:scale-105" : "",
   ]
@@ -225,7 +225,7 @@ function CompactServiceCard({
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-br from-black/50 via-black/45 to-black/70"
+        className="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[inherit] bg-gradient-to-br from-black/50 via-black/45 to-black/70"
       />
 
       <GridMesh />
@@ -317,7 +317,7 @@ function CompactServiceCard({
           onActivate();
         }}
         className="
-          group/comp relative flex h-full min-h-0 min-w-0 w-full cursor-pointer flex-col rounded-[28px]
+          group/comp relative isolate flex h-full min-h-0 min-w-0 w-full cursor-pointer flex-col overflow-hidden rounded-[28px]
           border-0 bg-transparent p-0 text-left outline-none transition-transform duration-500
           hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#51b807]
           focus-visible:ring-offset-2 focus-visible:ring-offset-[#101114]
@@ -335,7 +335,7 @@ function CompactServiceCard({
       onClick={onActivate}
       aria-label={`Показать услугу ${service.title}`}
       className="
-        group/comp relative flex h-full min-h-[280px] min-w-0 w-full cursor-pointer flex-col rounded-[28px] border-0
+        group/comp relative isolate flex h-full min-h-[280px] min-w-0 w-full cursor-pointer flex-col overflow-hidden rounded-[28px] border-0
         bg-transparent p-0 text-left outline-none max-lg:aspect-[1/1.08] transition-transform duration-500
         hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#51b807]
         focus-visible:ring-offset-2 focus-visible:ring-offset-[#101114] lg:min-h-0 lg:aspect-auto

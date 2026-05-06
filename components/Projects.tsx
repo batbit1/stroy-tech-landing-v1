@@ -284,7 +284,7 @@ function ActiveProjectCard({
         <p className="text-[0.95rem] leading-relaxed text-white/60">{project.description}</p>
 
         <a
-          href="#contacts"
+          href="#contact"
           className="
             mt-1 inline-flex w-fit min-h-[48px] items-center justify-center rounded-xl border border-white/20 px-6 py-3.5
             text-[13px] font-semibold text-white transition-all duration-200 hover:border-[#E60000] hover:bg-[#E60000]

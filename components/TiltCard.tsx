@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 
 type TiltCardProps = {
   className?: string;
-  /** Включить Tailwind `group` на поверхности карточки */
+  /** Включить Tailwind `group` на внутренней «карточке» (слой с overflow) */
   group?: boolean;
   children: React.ReactNode;
 };
@@ -21,12 +21,12 @@ function tiltAllowed(): boolean {
 }
 
 export default function TiltCard({ className = "", group = false, children }: TiltCardProps) {
-  const surfaceRef = useRef<HTMLDivElement>(null);
+  const tiltLayerRef = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
   const allowRef = useRef(false);
 
   const reset = useCallback(() => {
-    const s = surfaceRef.current;
+    const s = tiltLayerRef.current;
     const g = glareRef.current;
     if (s) {
       s.style.transform = allowRef.current
@@ -64,7 +64,7 @@ export default function TiltCard({ className = "", group = false, children }: Ti
   }, [bindMedia]);
 
   const onMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const s = surfaceRef.current;
+    const s = tiltLayerRef.current;
     const gl = glareRef.current;
     if (!s || !allowRef.current) return;
 
@@ -90,32 +90,34 @@ export default function TiltCard({ className = "", group = false, children }: Ti
   }, [reset]);
 
   return (
-    <div className="relative h-full" style={{ perspective: "1200px" }}>
+    <div className="relative h-full min-h-0 min-w-0" style={{ perspective: "1200px" }}>
       <div
-        ref={surfaceRef}
+        ref={tiltLayerRef}
         onMouseMove={onMove}
         onMouseLeave={onLeave}
-        className={[
-          "relative isolate h-full min-h-[1px] overflow-hidden rounded-2xl",
-          "[transform-style:preserve-3d] will-change-transform",
-          "[transition:transform_180ms_ease-out]",
-          group ? "group" : "",
-          className,
-        ]
-          .filter(Boolean)
-          .join(" ")}
+        className="h-full min-h-[1px] min-w-0 [transform-style:preserve-3d] [backface-visibility:hidden] transform-gpu transition-[transform] duration-150 ease-out will-change-transform"
       >
-        {children}
-
         <div
-          ref={glareRef}
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-[1] rounded-2xl opacity-0 transition-opacity duration-200"
-          style={{
-            background:
-              "radial-gradient(circle 200px at 50% 50%, rgba(81, 184, 7, 0.12), transparent 58%)",
-          }}
-        />
+          className={[
+            "relative isolate h-full min-h-[1px] min-w-0 overflow-hidden [transform:translateZ(0)]",
+            group ? "group" : "",
+            className,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          {children}
+
+          <div
+            ref={glareRef}
+            aria-hidden
+            className="pointer-events-none absolute inset-0 z-[3] rounded-[inherit] opacity-0 transition-opacity duration-200"
+            style={{
+              background:
+                "radial-gradient(circle 200px at 50% 50%, rgba(81, 184, 7, 0.12), transparent 58%)",
+            }}
+          />
+        </div>
       </div>
     </div>
   );

@@ -6,7 +6,6 @@ import Services from "@/components/Services";
 import Guarantees from "@/components/Guarantees";
 import Projects from "@/components/Projects";
 import Process from "@/components/Process";
-import CTA from "@/components/CTA";
 import Documents from "@/components/Documents";
 import Contacts from "@/components/Contacts";
 
@@ -22,7 +21,6 @@ export default function Home() {
         <Guarantees />
         <Projects />
         <Process />
-        <CTA />
         <Documents />
         <Contacts />
       </main>
